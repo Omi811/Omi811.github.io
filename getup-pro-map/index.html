@@ -3,290 +3,250 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Getup Pro — Full-Scale Start-to-End Architecture &amp; Integration Map</title>
+  <title>Getup Pro — Interactive Architecture &amp; Client Journey Map</title>
   <style>
     :root {
       --bg: #f5f5f7;
       --card: #ffffff;
-      --surface: #f1f2f4;
-      --surface-hover: #e6e8ec;
+      --surface-2: #f1f2f4;
       --border: rgba(15, 23, 42, 0.12);
-      --border-strong: rgba(15, 23, 42, 0.22);
-      --fg: #0b0b0e;
+      --text: #0b0b0e;
       --muted: #52525b;
       --red: #ed202b;
-      --green: #059669;
+      --green: #10b981;
       --blue: #0284c7;
       --amber: #d97706;
-      --shadow: 0 10px 28px -12px rgba(10, 10, 14, 0.12);
+      --shadow: 0 10px 28px -10px rgba(10, 10, 14, 0.12);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
     }
     html[data-theme="dark"] {
       --bg: #070709;
       --card: #111115;
-      --surface: #18181d;
-      --surface-hover: #222229;
+      --surface-2: #18181e;
       --border: rgba(255, 255, 255, 0.095);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --fg: #f8f8fa;
+      --text: #f8f8fa;
       --muted: #a1a1aa;
       --red: #ff3b46;
       --green: #10b981;
       --blue: #38bdf8;
       --amber: #f59e0b;
-      --shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 0;
-      font-family: var(--font-sans);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
-      color: var(--fg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     button, input { font: inherit; color: inherit; }
     button { cursor: pointer; }
-    .wrap {
-      max-width: 1720px;
-      margin: 0 auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .panel {
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    .wrap { max-width: 1720px; margin: 0 auto; padding: 14px; display: grid; gap: 14px; }
+
+    /* Header Deck */
+    .deck {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-    }
-    .hdr {
       border-top: 2.5px solid var(--red);
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 10px;
     }
-    .hdr-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .deck-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .eyebrow {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--red);
     }
-    .beacon {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: beaconPulse 2s ease-in-out infinite;
-    }
-    @keyframes beaconPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.3); }
-    }
-    h1 {
-      margin: 4px 0 0;
-      font-size: clamp(16px, 2vw, 21px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .ctrl-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-    }
+    .title { margin: 3px 0 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
       padding: 6px 11px;
       min-height: 31px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 12px;
       font-weight: 600;
-      transition: all 0.18s var(--ease);
+      transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), transform 0.12s var(--ease);
     }
-    .btn:hover { border-color: var(--red); background: var(--surface-hover); }
-    .btn.pill { border-radius: 999px; padding: 6px 13px; }
+    .btn:hover { border-color: var(--red); }
+    .btn:active { transform: scale(0.97); }
+    .btn.pill { border-radius: 999px; padding: 5px 12px; }
     .btn.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -4px rgba(237, 32, 43, 0.45);
+      background: linear-gradient(135deg, #ed202b 0%, #c11720 100%);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(237, 32, 43, 0.32);
     }
-    .zoom-readout {
-      font-family: var(--font-mono);
-      font-size: 12px;
+    .zoom-read {
       padding: 5px 9px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      min-width: 52px;
-      text-align: center;
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
-    .hdr-bar {
+
+    .deck-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
     }
-    .bar-lbl {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-right: 2px;
-    }
-    .search-in {
+    .role-lbl { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .role-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .search {
       margin-left: auto;
-      width: min(310px, 100%);
-      padding: 7px 12px;
+      width: 280px;
+      max-width: 100%;
+      padding: 6px 11px;
+      min-height: 32px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
+      color: var(--text);
       font-size: 12px;
-      outline: none;
-      transition: border-color 0.18s ease;
     }
-    .search-in:focus { border-color: var(--red); }
+    .search:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(237, 32, 43, 0.14); }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 18px;
+      gap: 14px;
       font-size: 12px;
       color: var(--muted);
     }
     .leg-item { display: inline-flex; align-items: center; gap: 6px; }
     .leg-line { width: 14px; height: 2.5px; border-radius: 2px; display: inline-block; }
 
+    /* Main Split */
     .main-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 360px;
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 1180px) {
+    @media (max-width: 1140px) {
       .main-grid { grid-template-columns: 1fr; }
     }
-    .map-shell { overflow: hidden; }
-    .map-vp {
+
+    .canvas-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .viewport {
       overflow: auto;
       padding: 18px;
+      cursor: grab;
       background-image:
-        radial-gradient(circle at 18% 12%, rgba(237, 32, 43, 0.07), transparent 44%),
-        linear-gradient(to right, color-mix(in srgb, var(--border) 50%, transparent) 1px, transparent 1px),
-        linear-gradient(to bottom, color-mix(in srgb, var(--border) 50%, transparent) 1px, transparent 1px);
-      background-size: 100% 100%, 26px 26px, 26px 26px;
+        radial-gradient(circle at 18% 12%, rgba(237, 32, 43, 0.08), transparent 42%),
+        linear-gradient(to right, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
     }
-    .scale-wrap { transform-origin: top left; transition: transform 0.16s var(--ease); }
+    .viewport:active { cursor: grabbing; }
+    .scale-wrap { transform-origin: top left; transition: transform 0.16s var(--ease); position: relative; }
     .diagram-root { position: relative; width: 1620px; height: 1020px; }
+    .edge-svg { position: absolute; inset: 0; pointer-events: none; }
+    .node-layer { position: absolute; inset: 0; }
 
+    /* Node Cards */
     .node-card {
       position: absolute;
       text-align: left;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px 14px;
+      border-top: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       box-shadow: var(--shadow);
-      transition: transform 0.22s var(--ease), border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
       animation: cardEnter 0.4s var(--ease) backwards;
     }
+    .node-card.internal { border-top-color: var(--red); }
     .node-card:hover {
       transform: translateY(-3px);
       border-color: var(--red);
-      box-shadow: 0 14px 30px -10px rgba(237, 32, 43, 0.25);
+      box-shadow: 0 14px 30px -10px rgba(237, 32, 43, 0.28);
     }
     .node-card.selected {
       border-color: var(--red);
+      border-top-color: var(--red);
       box-shadow: 0 0 0 2px rgba(237, 32, 43, 0.28), 0 16px 34px -10px rgba(237, 32, 43, 0.3);
     }
-    .node-card.dimmed { opacity: 0.25; }
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(8px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    .node-card.dimmed { opacity: 0.24; }
     .n-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .n-badge {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--red);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
+    .n-badge { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .n-vis {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
       padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .tag.hide { background: rgba(237, 32, 43, 0.14); color: var(--red); border: 1px solid rgba(237, 32, 43, 0.35); }
-    .tag.edit { background: rgba(16, 185, 129, 0.14); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .n-title { margin: 4px 0 3px; font-size: 14px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .n-vis.hide { background: rgba(237, 32, 43, 0.14); color: var(--red); border: 1px solid rgba(237, 32, 43, 0.35); }
+    .n-vis.edit { background: rgba(16, 185, 129, 0.14); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .n-title { font-size: 14px; font-weight: 700; margin: 4px 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .n-desc {
       margin: 0;
       font-size: 12px;
-      line-height: 1.35;
       color: var(--muted);
+      line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .n-foot { padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
-    .chip {
-      font-size: 11px;
-      padding: 2px 7px;
+    .n-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .n-chip {
+      font-size: 11.5px;
+      padding: 2px 6px;
       border-radius: 5px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       white-space: nowrap;
-      max-width: 145px;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 138px;
     }
     .n-tbls {
+      margin-top: 6px;
       padding-top: 5px;
       border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", monospace;
       font-size: 11px;
       color: var(--muted);
       white-space: nowrap;
@@ -294,181 +254,170 @@
       text-overflow: ellipsis;
     }
 
-    /* Card Grid Mode */
-    .cards-grid {
-      padding: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
-    }
-    .grid-card {
-      position: static;
-      width: auto !important;
-      height: auto !important;
-      min-height: 196px;
-    }
-
-    /* Inspector */
+    /* Inspector Sidebar */
     .inspector {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-top: 2.5px solid var(--red);
+      border-radius: 14px;
       padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
       position: sticky;
       top: 14px;
     }
-    @media (max-width: 1180px) { .inspector { position: static; } }
-    .insp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .insp-title { margin: 3px 0 0; font-size: 16px; font-weight: 800; }
-    .insp-sec-lbl {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .insp-box {
-      padding: 9px 11px;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .insp-box.out { border-color: rgba(237, 32, 43, 0.35); }
-    .perms-list { display: flex; flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.4; }
+    .insp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .insp-title { margin: 2px 0 0; font-size: 16px; font-weight: 800; }
+    .insp-nav { display: flex; gap: 6px; }
+    .insp-sec { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .insp-lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); }
+    .flow-box { padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; }
+    .flow-box.out { border-color: rgba(237, 32, 43, 0.35); }
 
-    /* Bottom Rules */
+    /* Bottom Rules Grid */
     .rules-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
     @media (max-width: 1024px) { .rules-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .rules-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .rules-grid { grid-template-columns: 1fr; } }
     .rule-card {
-      padding: 13px 15px;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-left: 3px solid var(--red);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
     }
-    .rule-card h3 { margin: 0; font-size: 13.5px; font-weight: 700; }
-    .rule-card p { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+    .rule-card.green { border-left-color: var(--green); }
+    .rule-card.blue { border-left-color: var(--blue); }
+    .rule-card.amber { border-left-color: var(--amber); }
+    .rule-card h4 { margin: 4px 0; font-size: 13.5px; font-weight: 700; }
+    .rule-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
 
+    /* Animations */
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .edge-flow { stroke-dasharray: 7 6; animation: dashFlow 8s linear infinite; }
-    .edge-ambient { stroke-dasharray: 4 7; animation: dashFlow 20s linear infinite; }
+    .edge-ambient { stroke-dasharray: 4 7; animation: dashFlow 22s linear infinite; }
     @keyframes dashFlow { to { stroke-dashoffset: -156; } }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; animation: beacon 2s ease-in-out infinite; }
+    @keyframes beacon { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="panel hdr">
-      <div class="hdr-top">
+    <header class="deck">
+      <div class="deck-top">
         <div>
-          <div class="eyebrow"><span class="beacon"></span> GETUP PRO · LIVE SYSTEM &amp; MULTI-PLATFORM ARCHITECTURE</div>
-          <h1>Full-Scale Start-to-End Flow &amp; Data Map (Steps 0–9 · 34 Tables · Multi-Platform Sync)</h1>
+          <div class="eyebrow"><span class="live-dot"></span> GETUP PRO · LIVE SYSTEM &amp; MULTI-PLATFORM ARCHITECTURE</div>
+          <h1 class="title">Full-Scale Start-to-End Flow &amp; Data Map (Steps 0–9 · 34 Tables · Multi-Platform Sync)</h1>
         </div>
-        <div class="ctrl-group">
-          <button type="button" id="modeMapBtn" class="btn pill active">Flow Map</button>
-          <button type="button" id="modeGridBtn" class="btn pill">Card Grid</button>
+        <div class="controls">
           <button type="button" id="themeBtn" class="btn pill">☀️ Light</button>
           <button type="button" id="zoomOut" class="btn">−</button>
-          <span id="zoomReadout" class="zoom-readout">100%</span>
+          <span id="zoomReadout" class="zoom-read mono">100%</span>
           <button type="button" id="zoomIn" class="btn">+</button>
-          <button type="button" id="zoomReset" class="btn">Fit</button>
+          <button type="button" id="zoomReset" class="btn">Fit Screen</button>
         </div>
       </div>
 
-      <div class="hdr-bar">
-        <span class="bar-lbl">Role Spotlight:</span>
-        <div id="roleBar" class="ctrl-group">
-          <button data-role="all" class="btn pill active">All Roles</button>
-          <button data-role="admin_pm" class="btn pill">Admin / PM</button>
-          <button data-role="designer" class="btn pill">Designer</button>
-          <button data-role="site_engineer" class="btn pill">Site Engineer</button>
-          <button data-role="client" class="btn pill">Client (Restricted)</button>
+      <div class="deck-row">
+        <span class="role-lbl">Role View:</span>
+        <div id="roleBar" class="role-bar">
+          <button type="button" data-role="all" class="btn pill active">All Roles</button>
+          <button type="button" data-role="admin_pm" class="btn pill">Admin / PM</button>
+          <button type="button" data-role="designer" class="btn pill">Designer</button>
+          <button type="button" data-role="site_engineer" class="btn pill">Site Engineer</button>
+          <button type="button" data-role="client" class="btn pill">Client (Restricted)</button>
         </div>
-        <input id="searchBox" class="search-in" type="search" placeholder="Search step, integration, SQL table (Webhook, Tally, Wiki, GRN)..." />
+        <input id="searchBox" class="search" type="search" placeholder="Search step, integration, SQL table (e.g. Webhook, Tally, Wiki, GRN)..." />
       </div>
 
       <div class="legend">
-        <span class="leg-item"><span class="leg-line" style="background:var(--red)"></span> Core Pipeline</span>
-        <span class="leg-item"><span class="leg-line" style="background:var(--green)"></span> Auto Data Sync</span>
-        <span class="leg-item"><span class="leg-line" style="background:var(--amber)"></span> Safety Hold / Guard</span>
-        <span class="leg-item"><span class="leg-line" style="background:var(--blue)"></span> Multi-Platform Bridge &amp; CAD Pins</span>
-        <span style="margin-left:auto;font-family:var(--font-mono);">Click any card to animate wires &amp; inspect full details</span>
+        <span class="leg-item"><span class="leg-line" style="background:var(--red);"></span> Core Pipeline Flow</span>
+        <span class="leg-item"><span class="leg-line" style="background:var(--green);"></span> Auto Data Sync &amp; Exports</span>
+        <span class="leg-item"><span class="leg-line" style="background:var(--amber);"></span> Safety Hold / Overrun Rule</span>
+        <span class="leg-item"><span class="leg-line" style="background:var(--blue);"></span> Multi-Platform Bridge &amp; CAD Pins</span>
+        <span class="mono" style="margin-left:auto;">Drag canvas to pan · Click any block to inspect</span>
       </div>
     </header>
 
     <div class="main-grid">
-      <div class="panel map-shell">
-        <div id="mapViewport" class="map-vp">
+      <div class="canvas-card">
+        <div id="mapViewport" class="viewport">
           <div id="mapScaleWrap" class="scale-wrap" style="width:1620px;height:1020px;">
             <div id="diagramRoot" class="diagram-root">
-              <svg id="edgeSvg" width="1620" height="1020" viewBox="0 0 1620 1020" style="position:absolute;inset:0;pointer-events:none;"></svg>
-              <div id="nodeLayer" style="position:absolute;inset:0;"></div>
+              <svg id="edgeSvg" width="1620" height="1020" viewBox="0 0 1620 1020" class="edge-svg" aria-hidden="true"></svg>
+              <div id="nodeLayer" class="node-layer"></div>
             </div>
           </div>
         </div>
-        <div id="cardsGrid" class="cards-grid" style="display:none;"></div>
       </div>
 
-      <aside class="panel inspector">
-        <div class="insp-head">
+      <aside id="inspector" class="inspector">
+        <div class="insp-top">
           <div>
-            <div id="inspEyebrow" class="eyebrow">STEP INSPECTOR</div>
+            <div id="inspEyebrow" class="eyebrow" style="font-size:11px;">STEP INSPECTOR</div>
             <h2 id="inspTitle" class="insp-title">Select any node</h2>
           </div>
-          <span id="inspRoleTag" class="tag edit">CLIENT VISIBLE</span>
+          <span id="inspRoleTag" class="n-vis edit">CLIENT VISIBLE</span>
         </div>
 
-        <p id="inspDesc" style="margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);"></p>
-
-        <div>
-          <div class="insp-sec-lbl">Screens, Sub-Tabs &amp; Connectors</div>
-          <div id="inspTabs" class="chip-row"></div>
+        <div class="insp-nav">
+          <button type="button" id="prevNodeBtn" class="btn" style="flex:1;">◀ Prev Step</button>
+          <button type="button" id="nextNodeBtn" class="btn" style="flex:1;">Next Step ▶</button>
         </div>
 
-        <div>
-          <div class="insp-sec-lbl">Connected Database Tables</div>
-          <div id="inspTables" class="chip-row"></div>
+        <p id="inspDesc" style="margin:0;font-size:12.5px;color:var(--muted);"></p>
+
+        <div class="insp-sec">
+          <div class="insp-lbl">Screens, Sub-Tabs &amp; Connectors</div>
+          <div id="inspTabs" class="chip-wrap"></div>
         </div>
 
-        <div style="padding-top:10px;border-top:1px solid var(--border);">
-          <div class="insp-sec-lbl">Role Permissions</div>
-          <div id="inspPerms" class="perms-list"></div>
+        <div class="insp-sec">
+          <div class="insp-lbl">Connected Database Tables</div>
+          <div id="inspTables" class="chip-wrap"></div>
         </div>
 
-        <div style="padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
-          <div class="insp-sec-lbl" style="margin-bottom:0;">Data Flow</div>
-          <div id="inspFlows" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="insp-sec">
+          <div class="insp-lbl">Role Permissions</div>
+          <div id="inspPerms" style="display:grid;gap:4px;font-size:12px;"></div>
+        </div>
+
+        <div class="insp-sec">
+          <div class="insp-lbl">Inputs &rarr; Automated Outputs</div>
+          <div id="inspFlows" style="display:grid;gap:6px;"></div>
         </div>
       </aside>
     </div>
 
     <section class="rules-grid">
-      <div class="panel rule-card" style="border-left-color:var(--green);">
+      <div class="rule-card green">
         <div class="eyebrow" style="color:var(--green);">RULE 1 · PROCUREMENT GUARD</div>
-        <h3>Damaged / Partial GRN &rarr; PO Hold</h3>
-        <p>Damaged or Partial receipts in Step 6 automatically lock linked POs on Payment Hold until resolved.</p>
+        <h4>Damaged / Partial GRN &rarr; PO Hold</h4>
+        <p>Damaged or Partial receipts in Step 6 automatically place linked POs on Payment Hold until verified.</p>
       </div>
-      <div class="panel rule-card">
+      <div class="rule-card">
         <div class="eyebrow">RULE 2 · CLIENT ACCESS WALL</div>
-        <h3>Zero Margin Leakage</h3>
-        <p>Clients view drawings, BOQ approvals, invoices, snags &amp; Handover .zip while Step 5 Orders &amp; vendor rates stay blocked.</p>
+        <h4>Zero Margin Leakage</h4>
+        <p>Clients access drawings, BOQ approvals, invoices, snags &amp; Handover .zip while Step 5 Orders &amp; vendor rates stay blocked.</p>
       </div>
-      <div class="panel rule-card" style="border-left-color:var(--blue);">
+      <div class="rule-card blue">
         <div class="eyebrow" style="color:var(--blue);">RULE 3 · MULTI-PLATFORM BRIDGE</div>
-        <h3>Channel Alerts &amp; Wiki Sync</h3>
-        <p>Real-time webhook cards push into external channel messengers while specs, BOQs &amp; notes sync to collaborative wiki hubs.</p>
+        <h4>Channel Alerts &amp; Wiki Sync</h4>
+        <p>Real-time webhook alerts push into external channel messengers while specs, BOQs &amp; notes sync to collaborative wiki hubs.</p>
       </div>
-      <div class="panel rule-card" style="border-left-color:var(--amber);">
+      <div class="rule-card amber">
         <div class="eyebrow" style="color:var(--amber);">RULE 4 · FIELD &amp; ACCOUNTING</div>
-        <h3>Offline Queue + Tally XML</h3>
+        <h4>Offline Queue + Tally XML</h4>
         <p>Basement DPRs/snags sync automatically on reconnect; GST ledgers export straight to Tally Prime XML &amp; GSTR-1 CSV.</p>
       </div>
     </section>
@@ -704,17 +653,15 @@
       ['step9', 'integrations', 'Wiki & Webhooks', '#38bdf8', 'lr']
     ];
 
-    let activeId = 'integrations';
+    let activeId = 'step0';
     let roleFilter = 'all';
     let searchTerm = '';
     let zoom = 1;
-    let viewMode = 'map';
 
     const nodeLayer = document.getElementById('nodeLayer');
     const edgeSvg = document.getElementById('edgeSvg');
-    const mapScaleWrap = document.getElementById('mapScaleWrap');
     const mapViewport = document.getElementById('mapViewport');
-    const cardsGrid = document.getElementById('cardsGrid');
+    const mapScaleWrap = document.getElementById('mapScaleWrap');
     const zoomReadout = document.getElementById('zoomReadout');
 
     function getNode(id) { return NODES.find(n => n.id === id); }
@@ -727,6 +674,7 @@
     function renderEdges() {
       const ns = 'http://www.w3.org/2000/svg';
       edgeSvg.innerHTML = '';
+
       const defs = document.createElementNS(ns, 'defs');
       ['#ed202b', '#10b981', '#f59e0b', '#38bdf8'].forEach(col => {
         const m = document.createElementNS(ns, 'marker');
@@ -742,15 +690,11 @@
       });
       edgeSvg.appendChild(defs);
 
-      const cardBg = getComputedStyle(document.documentElement).getPropertyValue('--card').trim() || '#111115';
-      const borderCol = getComputedStyle(document.documentElement).getPropertyValue('--border').trim() || '#27272d';
-      const fgCol = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#f8f8fa';
-      const mutedCol = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#a1a1aa';
-
       EDGES.forEach(([fromId, toId, label, col, mode], idx) => {
         const a = getNode(fromId), b = getNode(toId);
         if (!a || !b) return;
         let x1, y1, x2, y2, d, lx, ly;
+
         if (mode === 'lr') {
           x1 = a.x + a.w; y1 = a.y + a.h / 2; x2 = b.x; y2 = b.y + b.h / 2;
           const mx = (x1 + x2) / 2;
@@ -795,8 +739,8 @@
         path.setAttribute('d', d);
         path.setAttribute('fill', 'none');
         path.setAttribute('stroke', col);
-        path.setAttribute('stroke-width', isHighlighted ? '2.5' : '1.5');
-        path.setAttribute('stroke-opacity', isHighlighted ? '0.95' : '0.45');
+        path.setAttribute('stroke-width', isHighlighted ? '2.6' : '1.5');
+        path.setAttribute('stroke-opacity', isHighlighted ? '0.96' : '0.45');
         path.setAttribute('marker-end', 'url(#arr-' + col.slice(1) + ')');
         path.setAttribute('class', isHighlighted ? 'edge-flow' : 'edge-ambient');
         edgeSvg.appendChild(path);
@@ -806,7 +750,7 @@
           dot.setAttribute('r', isHighlighted ? '4.2' : '2.8');
           dot.setAttribute('fill', col);
           const anim = document.createElementNS(ns, 'animateMotion');
-          anim.setAttribute('dur', isHighlighted ? '1.7s' : '3.6s');
+          anim.setAttribute('dur', isHighlighted ? '1.7s' : '3.8s');
           anim.setAttribute('repeatCount', 'indefinite');
           const mpath = document.createElementNS(ns, 'mpath');
           mpath.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `#edge-path-${idx}`);
@@ -816,98 +760,98 @@
         }
 
         if (label) {
-          const pillW = Math.max(78, label.length * 7.5 + 18);
+          const pillW = Math.max(76, label.length * 7.4 + 16);
           const r = document.createElementNS(ns, 'rect');
           r.setAttribute('x', lx - pillW / 2); r.setAttribute('y', ly - 11);
-          r.setAttribute('width', pillW); r.setAttribute('height', '21');
-          r.setAttribute('rx', '10.5'); r.setAttribute('fill', cardBg);
-          r.setAttribute('stroke', isHighlighted ? col : borderCol);
+          r.setAttribute('width', pillW); r.setAttribute('height', '20');
+          r.setAttribute('rx', '10'); r.setAttribute('fill', 'var(--card)');
+          r.setAttribute('stroke', isHighlighted ? col : 'var(--border)');
           r.setAttribute('stroke-width', '1.1');
           edgeSvg.appendChild(r);
 
           const t = document.createElementNS(ns, 'text');
-          t.setAttribute('x', lx); t.setAttribute('y', ly + 3.5);
+          t.setAttribute('x', lx); t.setAttribute('y', ly + 3);
           t.setAttribute('text-anchor', 'middle');
-          t.setAttribute('fill', isHighlighted ? fgCol : mutedCol);
+          t.setAttribute('fill', isHighlighted ? 'var(--text)' : 'var(--muted)');
           t.setAttribute('font-size', '12');
-          t.setAttribute('font-family', 'ui-monospace, Consolas, monospace');
+          t.setAttribute('font-family', 'JetBrains Mono, ui-monospace, monospace');
           t.textContent = label;
           edgeSvg.appendChild(t);
         }
       });
     }
 
-    function createNodeEl(n, idx, isGrid) {
-      const dimmed = (!nodeMatchesRole(n) && roleFilter === 'client') || (searchTerm && !nodeMatchesSearch(n));
-      const isSelected = n.id === activeId;
-      const el = document.createElement('button');
-      el.type = 'button';
-      if (!isGrid) {
-        el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
-        el.style.width = n.w + 'px'; el.style.height = n.h + 'px';
-      }
-      el.style.animationDelay = (idx * 30) + 'ms';
-      el.className = 'node-card' + (isGrid ? ' grid-card' : '') + (isSelected ? ' selected' : '') + (dimmed ? ' dimmed' : '');
-
-      const roleBadge = !n.clientAllowed
-        ? '<span class="tag hide">Hidden: Client</span>'
-        : (roleFilter !== 'all' && roleFilter !== 'client' && n.editableBy.includes(roleFilter === 'admin_pm' ? 'admin' : roleFilter))
-          ? '<span class="tag edit">Can Edit</span>'
-          : '';
-
-      const maxTabs = (isGrid || n.id === 'infra') ? 6 : 3;
-      const tabChips = n.tabs.slice(0, maxTabs).map(t => `<span class="chip">${t}</span>`).join('')
-        + (n.tabs.length > maxTabs ? `<span class="chip" style="font-family:var(--font-mono);">+${n.tabs.length - maxTabs}</span>` : '');
-      const tblText = n.tables.slice(0, 3).join(' · ') + (n.tables.length > 3 ? ` +${n.tables.length - 3}` : '');
-
-      el.innerHTML = `
-        <div>
-          <div class="n-head"><span class="n-badge">${n.badge}</span>${roleBadge}</div>
-          <div class="n-title">${n.title}</div>
-          <p class="n-desc">${n.summary}</p>
-        </div>
-        <div class="n-foot">
-          <div class="chip-row">${tabChips}</div>
-          <div class="n-tbls">${tblText}</div>
-        </div>
-      `;
-      el.addEventListener('click', () => { activeId = n.id; renderAll(); });
-      return el;
-    }
-
     function renderNodes() {
       nodeLayer.innerHTML = '';
-      cardsGrid.innerHTML = '';
       NODES.forEach((n, idx) => {
-        nodeLayer.appendChild(createNodeEl(n, idx, false));
-        cardsGrid.appendChild(createNodeEl(n, idx, true));
+        const dimmed = (!nodeMatchesRole(n) && roleFilter === 'client') || (searchTerm && !nodeMatchesSearch(n));
+        const isSelected = n.id === activeId;
+
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+        el.style.width = n.w + 'px'; el.style.height = n.h + 'px';
+        el.style.animationDelay = (idx * 28) + 'ms';
+        el.className = [
+          'node-card',
+          !n.clientAllowed ? 'internal' : '',
+          isSelected ? 'selected' : '',
+          dimmed ? 'dimmed' : ''
+        ].filter(Boolean).join(' ');
+
+        const roleBadge = !n.clientAllowed
+          ? '<span class="n-vis hide">Hidden: Client</span>'
+          : (roleFilter !== 'all' && roleFilter !== 'client' && n.editableBy.includes(roleFilter === 'admin_pm' ? 'admin' : roleFilter))
+            ? '<span class="n-vis edit">Can Edit</span>'
+            : '';
+
+        const maxTabs = n.id === 'infra' ? 6 : 3;
+        const tabChips = n.tabs.slice(0, maxTabs).map(t => `<span class="n-chip">${t}</span>`).join('')
+          + (n.tabs.length > maxTabs ? `<span class="n-chip mono">+${n.tabs.length - maxTabs}</span>` : '');
+        const tblChips = n.tables.slice(0, 3).join(' · ') + (n.tables.length > 3 ? ` +${n.tables.length - 3}` : '');
+
+        el.innerHTML = `
+          <div>
+            <div class="n-head"><span class="n-badge">${n.badge}</span>${roleBadge}</div>
+            <div class="n-title">${n.title}</div>
+            <p class="n-desc">${n.summary}</p>
+          </div>
+          <div>
+            <div class="n-tabs">${tabChips}</div>
+            <div class="n-tbls">${tblChips}</div>
+          </div>
+        `;
+        el.addEventListener('click', () => { activeId = n.id; renderAll(); });
+        nodeLayer.appendChild(el);
       });
     }
 
     function renderInspector() {
-      const n = getNode(activeId) || NODES[0];
+      const idx = NODES.findIndex(n => n.id === activeId);
+      const n = NODES[idx >= 0 ? idx : 0];
       document.getElementById('inspEyebrow').textContent = n.badge;
       document.getElementById('inspTitle').textContent = n.title;
       const tag = document.getElementById('inspRoleTag');
       tag.textContent = n.clientAllowed ? 'CLIENT VISIBLE' : 'INTERNAL ONLY';
-      tag.className = 'tag ' + (n.clientAllowed ? 'edit' : 'hide');
+      tag.className = n.clientAllowed ? 'n-vis edit' : 'n-vis hide';
       document.getElementById('inspDesc').textContent = n.summary;
+
       document.getElementById('inspTabs').innerHTML = n.tabs.map(t => `<span class="chip">${t}</span>`).join('');
-      document.getElementById('inspTables').innerHTML = n.tables.map(tb => `<code class="chip" style="font-family:var(--font-mono);">${tb}</code>`).join('');
+      document.getElementById('inspTables').innerHTML = n.tables.map(tb => `<code class="chip mono">${tb}</code>`).join('');
       document.getElementById('inspPerms').innerHTML = `
-        <div><strong style="font-family:var(--font-mono);">Admin/PM:</strong> <span style="color:var(--muted);">${n.perms.admin_pm}</span></div>
-        <div><strong style="font-family:var(--font-mono);">Designer:</strong> <span style="color:var(--muted);">${n.perms.designer}</span></div>
-        <div><strong style="font-family:var(--font-mono);">Site Eng:</strong> <span style="color:var(--muted);">${n.perms.site_engineer}</span></div>
-        <div><strong style="font-family:var(--font-mono);">Client:</strong> <span style="color:${n.clientAllowed ? 'var(--muted)' : 'var(--red)'};font-weight:${n.clientAllowed ? '400' : '700'};">${n.perms.client}</span></div>
+        <div><strong class="mono">Admin / PM:</strong> <span style="color:var(--muted)">${n.perms.admin_pm}</span></div>
+        <div><strong class="mono">Designer:</strong> <span style="color:var(--muted)">${n.perms.designer}</span></div>
+        <div><strong class="mono">Site Eng:</strong> <span style="color:var(--muted)">${n.perms.site_engineer}</span></div>
+        <div><strong class="mono">Client:</strong> <span style="color:${n.clientAllowed ? 'var(--muted)' : 'var(--red)'};font-weight:${n.clientAllowed ? 400 : 600}">${n.perms.client}</span></div>
       `;
       document.getElementById('inspFlows').innerHTML = `
-        <div class="insp-box"><div class="insp-sec-lbl" style="margin-bottom:2px;">Inputs</div>${n.inputs.join(' · ')}</div>
-        <div class="insp-box out"><div class="insp-sec-lbl" style="margin-bottom:2px;color:var(--red);">Automated Outputs</div>${n.outputs.join(' · ')}</div>
+        <div class="flow-box"><div class="insp-lbl" style="margin-bottom:2px;">Inputs</div><div>${n.inputs.join(' · ')}</div></div>
+        <div class="flow-box out"><div class="insp-lbl" style="color:var(--red);margin-bottom:2px;">Automated Outputs</div><div>${n.outputs.join(' · ')}</div></div>
       `;
     }
 
     function applyZoom(next) {
-      zoom = Math.max(0.5, Math.min(1.4, Math.round(next * 100) / 100));
+      zoom = Math.max(0.45, Math.min(1.4, Math.round(next * 100) / 100));
       mapScaleWrap.style.transform = `scale(${zoom})`;
       mapScaleWrap.style.height = Math.round(1020 * zoom) + 'px';
       mapScaleWrap.style.width = Math.round(1620 * zoom) + 'px';
@@ -920,26 +864,22 @@
       renderInspector();
     }
 
-    document.getElementById('modeMapBtn').addEventListener('click', () => {
-      viewMode = 'map';
-      mapViewport.style.display = 'block';
-      cardsGrid.style.display = 'none';
-      document.getElementById('modeMapBtn').classList.add('active');
-      document.getElementById('modeGridBtn').classList.remove('active');
+    document.getElementById('prevNodeBtn').addEventListener('click', () => {
+      const i = NODES.findIndex(n => n.id === activeId);
+      activeId = NODES[(i - 1 + NODES.length) % NODES.length].id;
+      renderAll();
     });
-    document.getElementById('modeGridBtn').addEventListener('click', () => {
-      viewMode = 'grid';
-      mapViewport.style.display = 'none';
-      cardsGrid.style.display = 'grid';
-      document.getElementById('modeGridBtn').classList.add('active');
-      document.getElementById('modeMapBtn').classList.remove('active');
+    document.getElementById('nextNodeBtn').addEventListener('click', () => {
+      const i = NODES.findIndex(n => n.id === activeId);
+      activeId = NODES[(i + 1) % NODES.length].id;
+      renderAll();
     });
 
     document.getElementById('zoomIn').addEventListener('click', () => applyZoom(zoom + 0.1));
     document.getElementById('zoomOut').addEventListener('click', () => applyZoom(zoom - 0.1));
     document.getElementById('zoomReset').addEventListener('click', () => {
       const vpW = mapViewport.clientWidth - 36;
-      applyZoom(vpW > 400 ? Math.min(1, vpW / 1620) : 0.62);
+      applyZoom(vpW > 320 ? Math.min(1, vpW / 1620) : 0.52);
     });
 
     document.getElementById('themeBtn').addEventListener('click', () => {
@@ -955,18 +895,35 @@
       renderAll();
     });
 
-    document.querySelectorAll('#roleBar button').forEach(btn => {
+    document.querySelectorAll('#roleBar .btn').forEach(btn => {
       btn.addEventListener('click', () => {
         roleFilter = btn.dataset.role;
-        document.querySelectorAll('#roleBar button').forEach(b => b.classList.toggle('active', b.dataset.role === roleFilter));
+        document.querySelectorAll('#roleBar .btn').forEach(b => {
+          b.className = b.dataset.role === roleFilter ? 'btn pill active' : 'btn pill';
+        });
         renderAll();
       });
     });
 
+    // Drag-to-pan on viewport
+    let dragging = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+    mapViewport.addEventListener('mousedown', (e) => {
+      if (e.target.closest('button')) return;
+      dragging = true; startX = e.pageX - mapViewport.offsetLeft; startY = e.pageY - mapViewport.offsetTop;
+      scrollL = mapViewport.scrollLeft; scrollT = mapViewport.scrollTop;
+    });
+    window.addEventListener('mouseup', () => { dragging = false; });
+    mapViewport.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      e.preventDefault();
+      mapViewport.scrollLeft = scrollL - ((e.pageX - mapViewport.offsetLeft) - startX);
+      mapViewport.scrollTop = scrollT - ((e.pageY - mapViewport.offsetTop) - startY);
+    });
+
     renderAll();
     requestAnimationFrame(() => {
-      const vpW = mapViewport.clientWidth - 40;
-      if (vpW > 420 && vpW < 1620) applyZoom(Math.max(0.54, vpW / 1620));
+      const vpW = mapViewport.clientWidth - 36;
+      if (vpW > 320 && vpW < 1620) applyZoom(Math.max(0.48, vpW / 1620));
     });
   </script>
 </body>
