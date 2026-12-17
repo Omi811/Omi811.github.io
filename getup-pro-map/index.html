@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Getup Pro — Full-Scale Start-to-End Architecture &amp; Integration Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f5f5f7;
+      --card: #ffffff;
+      --content: #f1f2f4;
+      --border: rgba(15, 23, 42, 0.11);
+      --foreground: #0b0b0e;
+      --muted-foreground: #52525b;
+      --accent-red: #ed202b;
+      --accent-green: #10b981;
+      --accent-blue: #0284c7;
+      --accent-amber: #d97706;
+    }
+    html[data-theme="dark"] {
+      --background: #070709;
+      --card: #111115;
+      --content: #18181d;
+      --border: rgba(255, 255, 255, 0.09);
+      --foreground: #f8f8fa;
+      --muted-foreground: #a1a1aa;
+      --accent-red: #ff3b46;
+      --accent-green: #10b981;
+      --accent-blue: #38bdf8;
+      --accent-amber: #f59e0b;
+    }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, .font-display { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .flow-grid-bg {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(237, 32, 43, 0.07), transparent 42%),
+        linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+    .node-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
+      animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .node-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px -10px rgba(237, 32, 43, 0.22);
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .edge-flow {
+      stroke-dasharray: 7 6;
+      animation: dashFlow 9s linear infinite;
+    }
+    .edge-ambient {
+      stroke-dasharray: 4 7;
+      animation: dashFlow 22s linear infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -156; }
+    }
+    .live-beacon {
+      animation: beaconPulse 2s ease-in-out infinite;
+    }
+    @keyframes beaconPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+  <div class="max-w-[1720px] mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- Header Control Deck -->
+    <header class="bg-[var(--card)] border border-[var(--border)] border-t-2 border-t-[#ed202b] rounded-2xl p-4 space-y-3 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#ed202b] font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#10b981] inline-block live-beacon"></span>
+            GETUP PRO · LIVE SYSTEM &amp; MULTI-PLATFORM ARCHITECTURE
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-0.5">
+            Full-Scale Start-to-End Flow &amp; Data Map (Steps 0–9 · 34 Tables · Multi-Platform Integrations)
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" id="themeBtn" class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] hover:border-[#ed202b] font-medium">☀️ Light</button>
+          <button type="button" id="zoomOut" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[#ed202b]">−</button>
+          <span id="zoomReadout" class="font-mono tabular-nums px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)]">100%</span>
+          <button type="button" id="zoomIn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[#ed202b]">+</button>
+          <button type="button" id="zoomReset" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[#ed202b]">Fit Screen</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] text-xs">
+        <span class="text-[var(--muted-foreground)] font-semibold uppercase tracking-wider mr-1">Role Filter:</span>
+        <div id="roleBar" class="flex flex-wrap gap-1.5">
+          <button data-role="all" class="role-btn px-3 py-1 rounded-full font-semibold border border-[#ed202b] bg-[#ed202b] text-white">All Roles</button>
+          <button data-role="admin_pm" class="role-btn px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)]">Admin / PM</button>
+          <button data-role="designer" class="role-btn px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)]">Designer</button>
+          <button data-role="site_engineer" class="role-btn px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)]">Site Engineer</button>
+          <button data-role="client" class="role-btn px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)]">Client (Restricted)</button>
+        </div>
+
+        <div class="ml-auto flex flex-wrap items-center gap-2 min-w-0">
+          <input id="searchBox" type="search" placeholder="Search module, integration, SQL table (e.g. Webhook, Tally, Wiki, GRN)..."
+            class="w-72 max-w-full px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs focus:outline-none focus:border-[#ed202b]" />
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[var(--muted-foreground)] pt-1">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#ed202b] inline-block"></span> Core Pipeline Flow</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#10b981] inline-block"></span> Auto Data Sync &amp; Exports</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#f59e0b] inline-block"></span> Safety Hold / Overrun Rule</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#38bdf8] inline-block"></span> Multi-Platform Bridge &amp; CAD Pins</span>
+        <span class="ml-auto font-mono">Click any node to animate connected paths &amp; inspect specs</span>
+      </div>
+    </header>
+
+    <!-- Main Split: Full-Scale Animated Canvas + Inspector -->
+    <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_370px] gap-4 items-start">
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-lg">
+        <div id="mapViewport" class="overflow-auto flow-grid-bg p-4 sm:p-6">
+          <div id="mapScaleWrap" class="origin-top-left transition-transform duration-150" style="width: 1620px; height: 1020px;">
+            <div id="diagramRoot" class="relative" style="width: 1620px; height: 1020px;">
+              <svg id="edgeSvg" width="1620" height="1020" viewBox="0 0 1620 1020" class="absolute inset-0 pointer-events-none" aria-hidden="true"></svg>
+              <div id="nodeLayer" class="absolute inset-0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Inspector -->
+      <aside id="inspector" class="bg-[var(--card)] border border-[var(--border)] border-t-2 border-t-[#ed202b] rounded-2xl p-4 space-y-4 xl:sticky xl:top-4 shadow-lg">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div id="inspEyebrow" class="text-xs font-mono uppercase tracking-widest text-[#ed202b] font-semibold">STEP INSPECTOR</div>
+            <h2 id="inspTitle" class="text-base font-bold mt-0.5">Select any node on the map</h2>
+          </div>
+          <span id="inspRoleTag" class="text-xs font-mono px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--content)]">ALL</span>
+        </div>
+
+        <p id="inspDesc" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Screens, Sub-Tabs &amp; Connectors</div>
+          <div id="inspTabs" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Connected Database Tables</div>
+          <div id="inspTables" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+          <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Role Permissions</div>
+          <div id="inspPerms" class="text-xs space-y-1"></div>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+          <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Upstream Inputs &rarr; Downstream Outputs</div>
+          <div id="inspFlows" class="text-xs space-y-1.5"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Multi-Platform Guardrails & Integration Highlights -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider text-[#10b981] font-semibold">RULE 1 · PROCUREMENT GUARD</div>
+        <div class="text-sm font-bold">Damaged / Partial GRN &rarr; PO Hold</div>
+        <p class="text-xs text-[var(--muted-foreground)]">Damaged or Partial receipts in Step 6 automatically place linked POs on Payment Hold until verified.</p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider text-[#ed202b] font-semibold">RULE 2 · CLIENT ACCESS WALL</div>
+        <div class="text-sm font-bold">Zero Margin Leakage</div>
+        <p class="text-xs text-[var(--muted-foreground)]">Clients access drawings, BOQ approvals, invoices, snags &amp; Handover .zip while Step 5 Orders &amp; vendor rates stay blocked.</p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider text-[#38bdf8] font-semibold">RULE 3 · MULTI-PLATFORM BRIDGE</div>
+        <div class="text-sm font-bold">Channel Alerts &amp; Wiki Sync</div>
+        <p class="text-xs text-[var(--muted-foreground)]">Real-time webhook alerts push into external channel messengers while specs, BOQs &amp; notes sync to collaborative wiki hubs.</p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+        <div class="text-xs font-mono uppercase tracking-wider text-[#f59e0b] font-semibold">RULE 4 · FIELD &amp; ACCOUNTING</div>
+        <div class="text-sm font-bold">Offline Queue + Tally XML</div>
+        <p class="text-xs text-[var(--muted-foreground)]">Basement DPRs/snags sync automatically on reconnect; GST ledgers export straight to Tally Prime XML &amp; GSTR-1 CSV.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const NODES = [
+      {
+        id: 'step0', x: 24, y: 32, w: 310, h: 204, badge: 'STEP 0 · SECURITY & TRAINING',
+        title: 'Onboarding, RBAC & Academy',
+        summary: 'Invite-only auth (Password, Email OTP, Forgot Password, OAuth) plus 5-role workspace RBAC & Trainee Academy.',
+        tabs: ['Login / OTP', 'Invites', 'Users Profile', 'Trainee Academy', 'System Status'],
+        tables: ['users', 'sessions', 'invites', 'email_otps', 'project_members', 'training_progress'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm'],
+        perms: {
+          admin_pm: 'Create projects, send non-admin invites, assign project members & roles',
+          designer: 'Assigned project access only; complete Academy modules',
+          site_engineer: 'Assigned project access only; complete field Academy modules',
+          client: 'Invite-only login to assigned project workspace; view-only profile'
+        },
+        inputs: ['Workspace admin invite link or OTP code'],
+        outputs: ['Authenticated session cookie -> unlocks assigned Projects & Role permissions']
+      },
+      {
+        id: 'step1', x: 434, y: 32, w: 310, h: 204, badge: 'STEP 1 · WORKSPACE CORE',
+        title: 'Basic Details & Live Pulse',
+        summary: 'Project charter (Job ID, 13-stage lifecycle, estimate, due date), Org Users, Live Presence, Team Chat & Digests.',
+        tabs: ['Project Info', 'Org Users', 'Team Pulse', 'Real-Time Chat', 'Audit Logs'],
+        tables: ['projects', 'collab_updates', 'chat_messages', 'notifications', 'audit_logs'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm'],
+        perms: {
+          admin_pm: 'Edit project metadata, stage, assign org members, broadcast digests',
+          designer: 'View details, post handoffs, use Team Chat',
+          site_engineer: 'View site details/maps, post blockers, use Team Chat',
+          client: 'View project details, team roster, public updates & download Handover .zip'
+        },
+        inputs: ['Project created by Admin/PM (Job Code, Client, Budget, Due Date)'],
+        outputs: ['Live team presence across steps -> feeds Step 2 Recce, Channel Webhooks & Insights']
+      },
+      {
+        id: 'step2', x: 844, y: 32, w: 310, h: 204, badge: 'STEP 2 · SITE SURVEY',
+        title: 'Recce (Site Conditions)',
+        summary: 'Structured pre-design inspection across Property Info, Exterior, Interior, Building Type, Floor & MEP Info + photos.',
+        tabs: ['Property Info', 'Exterior Env', 'Interior Env', 'Building Type', 'Floor Condition', 'MEP Info'],
+        tables: ['recce_surveys', 'files'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm', 'designer', 'site_engineer'],
+        perms: {
+          admin_pm: 'Full recce edit, create surveys & approve conditions',
+          designer: 'Log site measurements & review before 2D/3D CAD',
+          site_engineer: 'Upload site photos, fill checklist & voice notes offline/online',
+          client: 'Read-only visibility into approved site survey photos & baseline notes'
+        },
+        inputs: ['Project space initialized + Site engineer / designer visit'],
+        outputs: ['Verified dimensions & MEP constraints -> locks baseline for Step 3 Design & Wiki Sync']
+      },
+      {
+        id: 'step3', x: 1254, y: 32, w: 342, h: 204, badge: 'STEP 3 · CAD & APPROVALS',
+        title: 'Design, 2D/3D CAD & QR Zones',
+        summary: '2D/3D CAD viewer (.DWG/.DXF/.OBJ) with Revision Diff, 2-point scale measure, Zone QR stickers, RFIs & Render vs Reality.',
+        tabs: ['2D Layout', '3D Layout', 'Production Files', 'RFIs & Submittals', 'Zone QR Stickers', 'Render vs Reality'],
+        tables: ['files', 'site_zones', 'rfi_records', 'submittal_records', 'comparison_pairs'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm', 'designer'],
+        perms: {
+          admin_pm: 'Approve/reject drawings, manage RFIs/submittals & print Zone QR stickers',
+          designer: 'Upload CAD versions, run QEM/diff, create Zone QRs & before/after sliders',
+          site_engineer: 'Scan Zone QR on site, view watermarked drawings, submit RFIs',
+          client: 'Inspect renders, before/after comparison slider & approved drawings (watermarked)'
+        },
+        inputs: ['Approved Recce conditions (Step 2)'],
+        outputs: ['2-point CAD Scale Measure -> pushes exact Qty into Step 4 BOQ; CAD geometry -> Step 7 Snag Pins']
+      },
+      {
+        id: 'step4', x: 1254, y: 324, w: 342, h: 216, badge: 'STEP 4 · COMMERCIAL SCOPE',
+        title: 'BOQ, Change Orders & RA Bills',
+        summary: 'Client BOQ & Rate Catalog, BOM, Change Orders, Milestone RA Bills with Retention holdback & IP-logged Client E-Sign-Off.',
+        tabs: ['My Scope', 'BOM', 'Change Orders', 'RA Bills & Retention', 'Proposals', 'Client Invoices'],
+        tables: ['boq_items', 'rate_catalog', 'change_orders', 'ra_bills', 'ledger_records', 'client_signoffs'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm', 'designer'],
+        perms: {
+          admin_pm: 'Edit rates/GST, issue Proposals/Invoices/RA Bills, record Client Payments',
+          designer: 'Add/edit BOQ & BOM quantities from drawings/measurements',
+          site_engineer: 'View scope specifications & quantities (no commercial pricing edits)',
+          client: 'Review Scope/COs & execute Client E-Sign-Off (IP + timestamp); pay Client Invoices'
+        },
+        inputs: ['CAD Scale Measure Qty (Step 3) + Master Rate Catalog'],
+        outputs: ['Un-ordered BOQ lines -> Step 5 Auto-POs; Approved Scope + COs -> Step 8 Margin & Tally XML']
+      },
+      {
+        id: 'step5', x: 844, y: 324, w: 310, h: 216, badge: 'STEP 5 · PROCUREMENT (CLIENT HIDDEN)',
+        title: 'Orders, Bid Matrix & Auto-PO',
+        summary: 'Float 3-vendor Bid Matrix (L1 highlight), raise Purchase Requests, Auto-POs with overrun check, UPI/Bank UTR & Petty Cash.',
+        tabs: ['Vendor Bid Matrix', 'Vendor Orders', 'Vendor Invoices', 'Vendor Payments', 'Petty Cash', 'Purchase Request'],
+        tables: ['vendor_bids', 'vendors', 'purchase_requests', 'purchase_orders', 'expense_requests', 'petty_cash_entries'],
+        clientAllowed: false,
+        editableBy: ['admin', 'pm', 'site_engineer'],
+        perms: {
+          admin_pm: 'Full procurement control: L1 selection, PO issue, vendor bills, UPI/UTR payments',
+          designer: 'View vendor specs/status as assigned',
+          site_engineer: 'Log Site Petty Cash receipts & Expense Requests; raise PR indents',
+          client: 'BLOCKED (client_restricted): Internal vendor margins, quotes & POs completely hidden'
+        },
+        inputs: ['Un-ordered BOQ lines & BOM (Step 4)'],
+        outputs: ['Issued POs -> Step 6 GRN receiving & Channel Webhook alerts; Vendor bills -> Step 8 Cost']
+      },
+      {
+        id: 'step6', x: 434, y: 324, w: 310, h: 216, badge: 'STEP 6 · SITE EXECUTION',
+        title: 'Work Progress, Gantt & GRNs',
+        summary: 'WBS Gantt schedule, Daily Progress Reports + trade Labor Headcount, QA Checklists, Voice/Offline logs & GRN inspection.',
+        tabs: ['Activity Schedule (Gantt)', 'Scope Update', 'QA Checklists', 'Progress Report (DPR)', 'Materials', 'GRN & Deliveries'],
+        tables: ['activity_tasks', 'progress_reports', 'dpr_labor_logs', 'field_checklists', 'grn_records'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm', 'designer', 'site_engineer'],
+        perms: {
+          admin_pm: 'Manage WBS Gantt dates, review DPRs, QA & GRN statuses',
+          designer: 'Update work/sample approval activities',
+          site_engineer: 'Log DPRs, crew headcount, voice updates, offline queue, QA & GRN receipts',
+          client: 'Track overall Activity Schedule, site progress % & DPR milestones'
+        },
+        inputs: ['POs dispatched (Step 5) + BOQ Scope tasks (Step 4)'],
+        outputs: ['Damaged/Partial GRN -> PO Payment Hold; Activity % -> Insights Health; Defects -> Step 7 Snags']
+      },
+      {
+        id: 'step7', x: 24, y: 324, w: 310, h: 216, badge: 'STEP 7 · QUALITY & RECTIFICATION',
+        title: 'Snags, AI Photo Drafts & Pins',
+        summary: 'Punch-list defects with progress bar, AI photo->snag draft, 2D/3D CAD Pin coordinates, vendor assignment & closure drawer.',
+        tabs: ['All Snags', 'Open Resolved', 'Open Unresolved', 'Closed', 'CAD Pin Jump', 'Closure Drawer'],
+        tables: ['snags', 'snag_pins'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm', 'designer', 'site_engineer'],
+        perms: {
+          admin_pm: 'Assign snags to vendors/orgs, verify & close resolved defects',
+          designer: 'Pin snags onto CAD drawings & verify finish quality',
+          site_engineer: 'Snap photo -> AI draft snag (voice/offline ready) & mark resolved',
+          client: 'Raise/review snags & confirm final rectification closure'
+        },
+        inputs: ['Execution inspections (Step 6) + CAD drawings (Step 3)'],
+        outputs: ['Vendor closure speed -> Scorecard; High Snags -> Channel Alerts; Closed Snags -> Handover Gate']
+      },
+      {
+        id: 'trigger_hold', x: 24, y: 628, w: 310, h: 186, badge: 'AUTOMATION · FINANCIAL SHIELD',
+        title: 'GRN Payment Hold & Overrun Alert',
+        summary: 'Dual procurement protection: blocks payouts when GRNs are Damaged/Partial and alerts PMs when PO rates exceed client BOQ.',
+        tabs: ['BOQ Rate Popover', 'GRN Status Lock', 'Vendor Scorecard'],
+        tables: ['grn_records', 'purchase_orders', 'boq_items', 'vendors'],
+        clientAllowed: false,
+        editableBy: ['admin', 'pm'],
+        perms: {
+          admin_pm: 'Inspect held POs, review vendor defect history & release payment hold once rectified',
+          designer: 'N/A',
+          site_engineer: 'Triggers hold automatically by marking GRN Partial or Damaged on site',
+          client: 'Hidden internal protection (end client still benefits from zero unverified billing)'
+        },
+        inputs: ['BOQ rate vs PO rate (Steps 4–5) + Site GRN status (Step 6)'],
+        outputs: ['Locks UPI/Bank payout button -> notifies PM via Channel Alert -> updates Step 8 Outflow']
+      },
+      {
+        id: 'step8', x: 434, y: 628, w: 310, h: 186, badge: 'STEP 8 · ACCOUNTING & GST',
+        title: 'Finance, Margin & Tally XML',
+        summary: 'Live Project Margin (Scope + COs − Vendor Bills), Client & Vendor Ledgers, Retention/DLP unlock & Tally Prime XML / GSTR-1 CSV.',
+        tabs: ['Client Invoices', 'Vendor Bills', 'Margin Dashboard', 'Client Sign-Offs', 'Tally XML Export'],
+        tables: ['ledger_records', 'ra_bills', 'client_signoffs', 'purchase_orders', 'audit_logs'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm'],
+        perms: {
+          admin_pm: 'Full ledger control, export Tally Prime XML / GSTR-1 CSV, verify margins',
+          designer: 'View-only restricted financial summary',
+          site_engineer: 'View-only (Petty Cash tracked under Orders)',
+          client: 'View Client Invoices, Payment receipts & recorded E-Sign-Off trail only'
+        },
+        inputs: ['Approved Scope & RA Bills (Step 4) + Approved Vendor Bills (Step 5) + Closed Snags (Step 7)'],
+        outputs: ['CGST/SGST/IGST Tally XML vouchers -> feeds Step 9 Handover & Portfolio P&L']
+      },
+      {
+        id: 'step9', x: 844, y: 628, w: 310, h: 186, badge: 'STEP 9 · DOCS, AI & CLOSEOUT',
+        title: 'Office Hub, AI Bot & Handover ZIP',
+        summary: 'In-app Docs (/ slash), Sheets, Slides, Sketch Canvas, GetupPro AI + Scheduled Automations & 1-click Handover Pack (.zip).',
+        tabs: ['Docs / Sheets / Slides', 'Sketch Canvas', 'GetupPro AI Bot', 'AI Automations', 'Handover Pack (.zip)'],
+        tables: ['office_documents', 'ai_automations', 'files', 'boq_items', 'snags'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm', 'designer', 'site_engineer'],
+        perms: {
+          admin_pm: 'Full Office hub, configure AI Automations & generate Handover Pack .zip',
+          designer: 'Author specs, sketches & design docs',
+          site_engineer: 'Read site docs & run AI queries',
+          client: 'View shared Office Docs & download final Handover Pack (.zip)'
+        },
+        inputs: ['Final Drawings (Step 3) + Final BOQ (Step 4) + Ledger (Step 8) + Snag Closure (Step 7)'],
+        outputs: ['Complete Client Handover Archive (.zip) & automated digests synced to external hubs']
+      },
+      {
+        id: 'integrations', x: 1254, y: 628, w: 342, h: 186, badge: 'MULTI-PLATFORM INTEGRATION HUB',
+        title: 'External Channels, Wiki & ERP Sync',
+        summary: 'Open multi-platform connectors: real-time Channel Webhook alerts, two-way Collaborative Wiki Sync, Tally XML, UPI Rails & S3/R2.',
+        tabs: ['Channel Webhook Alerts', 'Collaborative Wiki Sync', 'Tally XML / CSV', 'UPI & Bank UTR', 'REST / Email / SMS', 'Insights & Ctrl+K'],
+        tables: ['office_documents', 'ai_automations', 'audit_logs', 'projects', 'boq_items', 'vendors'],
+        clientAllowed: true,
+        editableBy: ['admin', 'pm'],
+        perms: {
+          admin_pm: 'Configure webhook endpoints, wiki workspace sync tokens & ERP/accounting exports',
+          designer: 'Sync design specs & meeting notes to external collaborative wiki pages',
+          site_engineer: 'Trigger instant channel notifications on DPR, GRN & Snag updates',
+          client: 'Receive scheduled WhatsApp/Email digests & shared documentation views'
+        },
+        inputs: ['Events from Steps 1–9 (PO Holds, High Snags, E-Sign-Offs, BOQ Summaries, Office Docs)'],
+        outputs: ['Pushes live cards to external Team Channels & structured blocks to Collaborative Wiki Hubs']
+      },
+      {
+        id: 'infra', x: 24, y: 854, w: 1572, h: 140, badge: 'UNDERLYING MULTI-PLATFORM RUNTIME & MOBILE LAYER',
+        title: 'Single Go Binary · PostgreSQL/SQLite · Rust & Ruby Engines · Cloudflare R2 & AI Gateway · Android / iOS / Web',
+        summary: 'Cross-platform core serving Desktop Web, PWA Offline Mode, and Capacitor Android/iOS apps with fixed-point Rust paise math, Ruby PDF 1.4 generator, and zero-egress R2 storage.',
+        tabs: ['Go net/http API', 'Postgres (pgx) / SQLite', 'Rust Paise Engine', 'Ruby PDF Worker', 'Cloudflare R2 + AI Gateway', 'Android / iOS / Web PWA'],
+        tables: ['All 34 Tables Migrated Identically in SQLite & PostgreSQL'],
+        clientAllowed: true,
+        editableBy: ['admin'],
+        perms: {
+          admin_pm: 'Inspect System Status (DB driver, Storage driver, Rust/Ruby active checks)',
+          designer: 'Web + Desktop 2D/3D CAD experience',
+          site_engineer: 'Native Android APK / iOS mobile field app + offline basement queue sync',
+          client: 'Secure HTTPS web/mobile access with HttpOnly SHA-256 sessions & CSRF protection'
+        },
+        inputs: ['All web, mobile, webhook & wiki sync API requests'],
+        outputs: ['Sub-second responses, tamper-proof paise math, zero-egress CAD delivery & multi-platform sync']
+      }
+    ];
+
+    const EDGES = [
+      ['step0', 'step1', 'Auth', '#ed202b', 'lr'],
+      ['step1', 'step2', 'Charter', '#ed202b', 'lr'],
+      ['step2', 'step3', 'Survey', '#ed202b', 'lr'],
+      ['step3', 'step4', 'Scale -> BOQ', '#10b981', 'tb'],
+      ['step4', 'step5', 'Auto-PO', '#ed202b', 'rl'],
+      ['step5', 'step6', 'POs', '#ed202b', 'rl'],
+      ['step6', 'step7', 'Defects', '#ed202b', 'rl'],
+      ['step3', 'step7', 'CAD Snag Pins', '#38bdf8', 'diag'],
+      ['step6', 'trigger_hold', 'Damaged GRN', '#f59e0b', 'tb_left'],
+      ['trigger_hold', 'step5', 'Lock Payout', '#f59e0b', 'diag_up'],
+      ['step4', 'step8', 'Scope + Bills', '#10b981', 'diag_fin'],
+      ['step5', 'step8', 'Vendor Bills', '#10b981', 'tb'],
+      ['step8', 'step9', 'Ledger', '#ed202b', 'lr'],
+      ['step7', 'step9', 'Closed Snags', '#10b981', 'arc_bot'],
+      ['step9', 'integrations', 'Wiki & Webhooks', '#38bdf8', 'lr']
+    ];
+
+    let activeId = 'integrations';
+    let roleFilter = 'all';
+    let searchTerm = '';
+    let zoom = 1;
+
+    const nodeLayer = document.getElementById('nodeLayer');
+    const edgeSvg = document.getElementById('edgeSvg');
+    const mapScaleWrap = document.getElementById('mapScaleWrap');
+    const zoomReadout = document.getElementById('zoomReadout');
+
+    function getNode(id) { return NODES.find(n => n.id === id); }
+    function nodeMatchesRole(n) { return roleFilter === 'client' ? n.clientAllowed : true; }
+    function nodeMatchesSearch(n) {
+      if (!searchTerm) return true;
+      return [n.badge, n.title, n.summary, ...n.tabs, ...n.tables].join(' ').toLowerCase().includes(searchTerm);
+    }
+
+    function renderEdges() {
+      const ns = 'http://www.w3.org/2000/svg';
+      edgeSvg.innerHTML = '';
+
+      const defs = document.createElementNS(ns, 'defs');
+      ['#ed202b', '#10b981', '#f59e0b', '#38bdf8'].forEach(col => {
+        const m = document.createElementNS(ns, 'marker');
+        m.setAttribute('id', 'arr-' + col.slice(1));
+        m.setAttribute('viewBox', '0 0 10 10');
+        m.setAttribute('refX', '8'); m.setAttribute('refY', '5');
+        m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7');
+        m.setAttribute('orient', 'auto-start-reverse');
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', 'M 0 1 L 9 5 L 0 9 z');
+        p.setAttribute('fill', col);
+        m.appendChild(p); defs.appendChild(m);
+      });
+      edgeSvg.appendChild(defs);
+
+      EDGES.forEach(([fromId, toId, label, col, mode], idx) => {
+        const a = getNode(fromId), b = getNode(toId);
+        if (!a || !b) return;
+        let x1, y1, x2, y2, d, lx, ly;
+
+        if (mode === 'lr') {
+          x1 = a.x + a.w; y1 = a.y + a.h / 2; x2 = b.x; y2 = b.y + b.h / 2;
+          const mx = (x1 + x2) / 2;
+          d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+          lx = mx; ly = (y1 + y2) / 2;
+        } else if (mode === 'rl') {
+          x1 = a.x; y1 = a.y + a.h / 2; x2 = b.x + b.w; y2 = b.y + b.h / 2;
+          const mx = (x1 + x2) / 2;
+          d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+          lx = mx; ly = (y1 + y2) / 2;
+        } else if (mode === 'tb') {
+          x1 = a.x + a.w / 2; y1 = a.y + a.h; x2 = b.x + b.w / 2; y2 = b.y;
+          const my = (y1 + y2) / 2;
+          d = `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
+          lx = (x1 + x2) / 2 + 64; ly = my;
+        } else if (mode === 'tb_left') {
+          x1 = a.x + 80; y1 = a.y + a.h; x2 = b.x + 140; y2 = b.y;
+          const my = (y1 + y2) / 2;
+          d = `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
+          lx = 320; ly = 562;
+        } else if (mode === 'diag') {
+          x1 = a.x + 40; y1 = a.y + a.h; x2 = b.x + b.w; y2 = b.y + 40;
+          d = `M ${x1} ${y1} C ${x1} ${y1 + 60}, ${x2 + 120} ${y2 - 35}, ${x2} ${y2}`;
+          lx = 794; ly = 278;
+        } else if (mode === 'diag_up') {
+          x1 = a.x + a.w; y1 = a.y + 42; x2 = b.x + 80; y2 = b.y + b.h;
+          d = `M ${x1} ${y1} C ${x1 + 120} ${y1}, ${x2} ${y2 + 60}, ${x2} ${y2}`;
+          lx = 665; ly = 594;
+        } else if (mode === 'diag_fin') {
+          x1 = a.x + 110; y1 = a.y + a.h; x2 = b.x + b.w; y2 = b.y + 48;
+          d = `M ${x1} ${y1} C ${x1} ${y1 + 52}, ${x2 + 90} ${y2}, ${x2} ${y2}`;
+          lx = 1140; ly = 584;
+        } else {
+          x1 = a.x + a.w / 2; y1 = a.y + a.h; x2 = b.x + 120; y2 = b.y;
+          d = `M ${x1} ${y1} C ${x1} ${y1 + 44}, ${x2} ${y2 - 44}, ${x2} ${y2}`;
+          lx = 470; ly = 562;
+        }
+
+        const isHighlighted = (fromId === activeId || toId === activeId);
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('id', `edge-path-${idx}`);
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', col);
+        path.setAttribute('stroke-width', isHighlighted ? '2.5' : '1.5');
+        path.setAttribute('stroke-opacity', isHighlighted ? '0.95' : '0.45');
+        path.setAttribute('marker-end', 'url(#arr-' + col.slice(1) + ')');
+        path.setAttribute('class', isHighlighted ? 'edge-flow' : 'edge-ambient');
+        edgeSvg.appendChild(path);
+
+        // Moving animated packet dot along every active or core wire
+        if (isHighlighted || idx % 2 === 0) {
+          const dot = document.createElementNS(ns, 'circle');
+          dot.setAttribute('r', isHighlighted ? '4' : '2.8');
+          dot.setAttribute('fill', col);
+          const anim = document.createElementNS(ns, 'animateMotion');
+          anim.setAttribute('dur', isHighlighted ? '1.8s' : '3.8s');
+          anim.setAttribute('repeatCount', 'indefinite');
+          const mpath = document.createElementNS(ns, 'mpath');
+          mpath.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', `#edge-path-${idx}`);
+          anim.appendChild(mpath);
+          dot.appendChild(anim);
+          edgeSvg.appendChild(dot);
+        }
+
+        if (label) {
+          const pillW = Math.max(76, label.length * 7.4 + 16);
+          const r = document.createElementNS(ns, 'rect');
+          r.setAttribute('x', lx - pillW / 2); r.setAttribute('y', ly - 11);
+          r.setAttribute('width', pillW); r.setAttribute('height', '20');
+          r.setAttribute('rx', '10'); r.setAttribute('fill', 'var(--card)');
+          r.setAttribute('stroke', isHighlighted ? col : 'var(--border)');
+          r.setAttribute('stroke-width', '1.1');
+          edgeSvg.appendChild(r);
+
+          const t = document.createElementNS(ns, 'text');
+          t.setAttribute('x', lx); t.setAttribute('y', ly + 3);
+          t.setAttribute('text-anchor', 'middle');
+          t.setAttribute('fill', isHighlighted ? 'var(--foreground)' : 'var(--muted-foreground)');
+          t.setAttribute('font-size', '12');
+          t.setAttribute('font-family', 'JetBrains Mono, monospace');
+          t.textContent = label;
+          edgeSvg.appendChild(t);
+        }
+      });
+    }
+
+    function renderNodes() {
+      nodeLayer.innerHTML = '';
+      NODES.forEach((n, idx) => {
+        const dimmed = (!nodeMatchesRole(n) && roleFilter === 'client') || (searchTerm && !nodeMatchesSearch(n));
+        const isSelected = n.id === activeId;
+
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+        el.style.width = n.w + 'px'; el.style.height = n.h + 'px';
+        el.style.animationDelay = (idx * 35) + 'ms';
+        el.className = [
+          'node-card absolute text-left rounded-xl p-3.5 border flex flex-col justify-between overflow-hidden',
+          isSelected
+            ? 'bg-[var(--card)] border-[#ed202b] ring-2 ring-[#ed202b]/25 shadow-xl'
+            : 'bg-[var(--card)] border-[var(--border)] hover:border-[#ed202b]/70',
+          dimmed ? 'opacity-25' : 'opacity-100'
+        ].join(' ');
+
+        const roleBadge = !n.clientAllowed
+          ? '<span class="px-1.5 py-0.5 rounded text-xs font-mono bg-[#ed202b]/15 text-[#ed202b] border border-[#ed202b]/30 shrink-0">Hidden: Client</span>'
+          : (roleFilter !== 'all' && roleFilter !== 'client' && n.editableBy.includes(roleFilter === 'admin_pm' ? 'admin' : roleFilter))
+            ? '<span class="px-1.5 py-0.5 rounded text-xs font-mono bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 shrink-0">Can Edit</span>'
+            : '';
+
+        const maxTabs = n.id === 'infra' ? 6 : 3;
+        const tabChips = n.tabs.slice(0, maxTabs).map(t =>
+          `<span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-xs truncate max-w-[140px]">${t}</span>`
+        ).join('') + (n.tabs.length > maxTabs ? `<span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-xs text-[var(--muted-foreground)] font-mono">+${n.tabs.length - maxTabs}</span>` : '');
+
+        const tblChips = n.tables.slice(0, 3).map(tb =>
+          `<span class="font-mono text-xs text-[var(--muted-foreground)]">${tb}</span>`
+        ).join(' · ') + (n.tables.length > 3 ? ` <span class="font-mono text-xs text-[var(--muted-foreground)]">+${n.tables.length - 3}</span>` : '');
+
+        el.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#ed202b] font-semibold truncate">${n.badge}</span>
+              ${roleBadge}
+            </div>
+            <div class="text-sm font-bold tracking-tight mt-0.5 truncate font-display">${n.title}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-snug mt-1 line-clamp-2">${n.summary}</p>
+          </div>
+          <div class="space-y-1.5 pt-2">
+            <div class="flex flex-wrap gap-1">${tabChips}</div>
+            <div class="pt-1 border-t border-[var(--border)] truncate">${tblChips}</div>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          activeId = n.id;
+          renderAll();
+        });
+        nodeLayer.appendChild(el);
+      });
+    }
+
+    function renderInspector() {
+      const n = getNode(activeId) || NODES[0];
+      document.getElementById('inspEyebrow').textContent = n.badge;
+      document.getElementById('inspTitle').textContent = n.title;
+      document.getElementById('inspRoleTag').textContent = n.clientAllowed ? 'CLIENT VISIBLE' : 'INTERNAL ONLY';
+      document.getElementById('inspRoleTag').className = n.clientAllowed
+        ? 'text-xs font-mono px-2 py-0.5 rounded-full border border-[#10b981]/40 text-[#10b981] bg-[#10b981]/10'
+        : 'text-xs font-mono px-2 py-0.5 rounded-full border border-[#ed202b]/40 text-[#ed202b] bg-[#ed202b]/10';
+      document.getElementById('inspDesc').textContent = n.summary;
+
+      document.getElementById('inspTabs').innerHTML = n.tabs.map(t =>
+        `<span class="px-2 py-1 rounded-md text-xs bg-[var(--content)] border border-[var(--border)]">${t}</span>`
+      ).join('');
+
+      document.getElementById('inspTables').innerHTML = n.tables.map(tb =>
+        `<code class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">${tb}</code>`
+      ).join('');
+
+      document.getElementById('inspPerms').innerHTML = `
+        <div><strong class="font-mono">Admin / PM:</strong> <span class="text-[var(--muted-foreground)]">${n.perms.admin_pm}</span></div>
+        <div><strong class="font-mono">Designer:</strong> <span class="text-[var(--muted-foreground)]">${n.perms.designer}</span></div>
+        <div><strong class="font-mono">Site Eng:</strong> <span class="text-[var(--muted-foreground)]">${n.perms.site_engineer}</span></div>
+        <div><strong class="font-mono">Client:</strong> <span class="${n.clientAllowed ? 'text-[var(--muted-foreground)]' : 'text-[#ed202b] font-semibold'}">${n.perms.client}</span></div>
+      `;
+
+      document.getElementById('inspFlows').innerHTML = `
+        <div class="p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="font-mono text-xs uppercase text-[var(--muted-foreground)] mb-0.5">Inputs</div>
+          <div>${n.inputs.join(' · ')}</div>
+        </div>
+        <div class="p-2 rounded-lg bg-[var(--content)] border border-[#ed202b]/35">
+          <div class="font-mono text-xs uppercase text-[#ed202b] mb-0.5">Automated Outputs</div>
+          <div>${n.outputs.join(' · ')}</div>
+        </div>
+      `;
+    }
+
+    function applyZoom(next) {
+      zoom = Math.max(0.55, Math.min(1.4, Math.round(next * 100) / 100));
+      mapScaleWrap.style.transform = `scale(${zoom})`;
+      mapScaleWrap.style.height = Math.round(1020 * zoom) + 'px';
+      mapScaleWrap.style.width = Math.round(1620 * zoom) + 'px';
+      zoomReadout.textContent = Math.round(zoom * 100) + '%';
+    }
+
+    function renderAll() {
+      renderEdges();
+      renderNodes();
+      renderInspector();
+    }
+
+    document.getElementById('zoomIn').addEventListener('click', () => applyZoom(zoom + 0.1));
+    document.getElementById('zoomOut').addEventListener('click', () => applyZoom(zoom - 0.1));
+    document.getElementById('zoomReset').addEventListener('click', () => {
+      const vpW = document.getElementById('mapViewport').clientWidth - 40;
+      applyZoom(vpW > 400 ? Math.min(1, vpW / 1620) : 0.65);
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙 Dark' : '☀️ Light';
+      renderEdges();
+    });
+
+    document.getElementById('searchBox').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderAll();
+    });
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        roleFilter = btn.dataset.role;
+        document.querySelectorAll('.role-btn').forEach(b => {
+          const active = b.dataset.role === roleFilter;
+          b.className = active
+            ? 'role-btn px-3 py-1 rounded-full font-semibold border border-[#ed202b] bg-[#ed202b] text-white'
+            : 'role-btn px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)]';
+        });
+        renderAll();
+      });
+    });
+
+    renderAll();
+    requestAnimationFrame(() => {
+      const vpW = document.getElementById('mapViewport').clientWidth - 48;
+      if (vpW > 420 && vpW < 1620) applyZoom(Math.max(0.58, vpW / 1620));
+    });
+  </script>
+</body>
+</html>
